@@ -2,6 +2,7 @@ LOCAL_PATH:= $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := compress.c
+LOCAL_LDFLAGS = -Wl,-z,max-page-size=16384
 
 LOCAL_C_INCLUDES := src
 

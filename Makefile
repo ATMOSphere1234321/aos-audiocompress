@@ -11,6 +11,7 @@ CC   = $(CROSS)gcc
 LINK = $(CROSS)gcc
 CFLAGS += -g -O2 -D_LARGEFILE_SOURCE -fPIC -D_FILE_OFFSET_BITS=64 $(INCS)
 AR = $(CROSS)ar
+LDFLAGS = -Wl,-z,max-page-size=16384
 
 CMD_CC_O_C =  $(CC) $(CFLAGS) -o $@ -c $<
 
@@ -31,7 +32,7 @@ $(ARCH)/audiocompress.a: $(OBJS)
 	$(AR) r $(ARCH)/audiocompress.a $(OBJS)
 
 $(ARCH)/audiocompress.so: $(OBJS)
-	$(LINK) -shared -o $(ARCH)/audiocompress.so $(OBJS)
+	$(LINK) -Wl,-z,max-page-size=16384 -shared -o $(ARCH)/audiocompress.so $(OBJS)
 
 clean:
 	@rm -rf $(ARCH)
